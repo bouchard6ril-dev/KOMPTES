@@ -1,8 +1,7 @@
-
 {
   "id": "/KOMPTES/",
-  "name": "KOMPTES",
-  "short_name": "KOMPTES",
+  "name": "Mon KOMPTE",
+  "short_name": "Mon KOMPTE",
   "description": "Mon budget, l'esprit léger.",
   "start_url": "/KOMPTES/",
   "scope": "/KOMPTES/",
