@@ -19,3 +19,6 @@ KAR, Santé, Voyage et leurs interactions sont des pistes exploratoires, non des
 
 ## Contrôle sauvegarde — 2026-12-04
 Archive PostgreSQL locale créée par Cyril, format custom gzip, 891 entrées, serveur 17.12, pg_dump 19.0. Catalogue et lecture intégrale pg_restore vers /dev/null réussis selon retour utilisateur ; empreinte SHA-256 enregistrée localement. Restauration réelle non testée, compatibilité retour vers PostgreSQL 17 non démontrée. Objets Storage, secrets et configuration Edge hors couverture. Aucun changement de production. Prochaine étape : préparer migration additive hors production et sécuriser les éléments hors archive avant activation.
+
+## Migration additive — 2026-12-04
+Sur instruction de poursuivre malgré sauvegarde partielle, migration komptes_private_initial_schema appliquée avec succès. Schéma privé et table budgets, RLS activée, aucun accès client prévu. Aucun changement volontaire aux objets Hop. API et synchronisation non activées. Changelog Supabase inaccessible ; documentation RLS consultée précédemment. Sauvegarde/restauration complète toujours non validée. Ne pas supprimer le schéma s'il contient des données.
