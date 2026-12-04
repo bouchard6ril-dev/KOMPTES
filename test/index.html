@@ -4,7 +4,7 @@ const Y=new Date().getFullYear(),types={income:'Revenus',fixed:'Charges fixes',e
 
 <script type="module">
 import {createBudgetClient} from './src/budget-client.js?v=archive2';
-import {reconcile} from './src/reconcile.js?v=merge1';
+import {reconcile} from './src/reconcile.js?v=merge2';
 const client=createBudgetClient('https://xtxefuqzkiwujiodlepy.supabase.co','sb_publishable_jTGU-EJaHJB-It2kivWzHA_Xa19XxHh');
 const form=document.querySelector('#cloud-login'), status=document.querySelector('#cloud-status');
 let busy=false,pending=false,owner=null,epoch=0;
@@ -119,5 +119,6 @@ client.onSession((event,session)=>sessionChanged(session));
 client.session().then(sessionChanged).catch(e=>status.textContent=e.message);
 form.onsubmit=async e=>{e.preventDefault();try{await client.login(form.elements.email.value.trim(),form.elements.password.value)}catch(e){status.textContent=e.message}finally{form.elements.password.value=''}};
 document.querySelector('#cloud-logout').onclick=async()=>{try{await client.logout()}catch(e){status.textContent=e.message}};
+setInterval(()=>{if(!document.hidden&&navigator.onLine&&owner&&!busy&&!panel)sync()},5000);
 window.addEventListener('komptes-panel-closed',sync);window.addEventListener('komptes-saved',sync);window.addEventListener('online',sync);window.addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 </script>
