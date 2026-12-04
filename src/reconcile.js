@@ -1,3 +1,23 @@
+// Three-way merge, conservative at item level.
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+export function mergeBudgets(local,remote,base){
+ if(![local,remote,base].every(x=>x?.demo===false&&Array.isArray(x.items)&&Array.isArray(x.gains)))return null;
+ const omit=x=>Object.fromEntries(Object.entries(x).filter(([k])=>k!=='items'));
+ if(!equal(omit(local),omit(base))||!equal(omit(remote),omit(base)))return null;
+ const maps=[base,local,remote].map(x=>new Map(x.items.map(i=>[i.id,i])));
+ if(maps.some((m,i)=>m.size!==[base,local,remote][i].items.length))return null;
+ const ids=new Set(maps.flatMap(m=>[...m.keys()])),items=[];
+ for(const id of ids){
+ const [b,l,r]=maps.map(m=>m.get(id));
+ let chosen;
+ if(equal(l,r))chosen=l;
+ else if(equal(l,b))chosen=r;
+ else if(equal(r,b))chosen=l;
+ else return null;
+ if(chosen!==undefined)items.push(chosen);
+ }
+ return {...remote,items};
+}
 // Conservative reconciliation: preserve any divergent or unbound local budget.
 export function reconcile(local,remote,base){
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -9,5 +29,7 @@ export function reconcile(local,remote,base){
  if(!base)return {action:'conflict'};
  if(equal(local,base.payload))return {action:'download'};
  if(remote.revision===base.revision&&equal(remote.payload,base.payload))return {action:'upload'};
+ const merged=mergeBudgets(local,remote.payload,base.payload);
+ if(merged&&remote.revision>base.revision)return {action:'merge',payload:merged};
  return {action:'conflict'};
 }
