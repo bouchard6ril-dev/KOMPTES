@@ -3,7 +3,7 @@ const Y=new Date().getFullYear(),types={income:'Revenus',fixed:'Charges fixes',e
 
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./sw.js").catch(console.warn)}</script>
 <script type="module">
-import {createBudgetClient} from './src/budget-client.js?v=archive1';
+import {createBudgetClient} from './src/budget-client.js?v=archive2';
 import {reconcile} from './src/reconcile.js?v=merge1';
 const client=createBudgetClient('https://xtxefuqzkiwujiodlepy.supabase.co','sb_publishable_jTGU-EJaHJB-It2kivWzHA_Xa19XxHh');
 const form=document.querySelector('#cloud-login'), status=document.querySelector('#cloud-status');
@@ -15,6 +15,8 @@ resolution.type='button';resolution.textContent='Résoudre le conflit';resolutio
 const archive=document.createElement('button');archive.type='button';archive.textContent='Exporter les versions conservées';archive.hidden=true;resolution.after(archive);
 function archives(){return owner?Object.keys(localStorage).filter(k=>k.startsWith('komptes-conflict-v1:'+owner+':')):[]}
 archive.onclick=()=>{try{const versions=archives().map(k=>JSON.parse(localStorage.getItem(k)));const url=URL.createObjectURL(new Blob([JSON.stringify(versions,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='KOMPTES-versions-conservees.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){status.textContent='Export impossible : '+e.message}};
+const cloudArchives=document.createElement('button');cloudArchives.type='button';cloudArchives.textContent='Archives synchronisées';cloudArchives.hidden=true;archive.after(cloudArchives);
+cloudArchives.onclick=async()=>{const who=owner,generation=epoch;try{const list=await client.archiveList();if(owner!==who||epoch!==generation)return;const dialog=document.createElement('dialog');const close=document.createElement('button');close.textContent='Fermer';close.onclick=()=>dialog.close();dialog.append(close);dialog.addEventListener('close',()=>dialog.remove());if(!list.length)dialog.append(document.createTextNode(' Aucune archive distante.'));for(const entry of list){const b=document.createElement('button');b.textContent='Exporter '+new Date(entry.created_at).toLocaleString('fr-FR');b.onclick=async()=>{try{if(owner!==who||epoch!==generation)return;const data=await client.archiveGet(entry.archive_id);if(owner!==who||epoch!==generation||!data)return;const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='KOMPTE-archive-'+entry.archive_id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){status.textContent='Archive indisponible : '+e.message}};dialog.append(document.createElement('p'),b)}document.body.append(dialog);dialog.showModal()}catch(e){status.textContent='Archives indisponibles : '+e.message}};
 let resolving=false;
 resolution.onclick=async()=>{
  if(busy||resolving||!owner||panel||!navigator.onLine||!storage||localReadFailed)return;
@@ -112,7 +114,7 @@ async function sync(){
  }catch(e){status.textContent='Synchronisation suspendue : '+e.message}
  finally{busy=false;if(pending){pending=false;setTimeout(sync,0)}}
 }
-function sessionChanged(session){const next=session?.user?.id||null;if(next!==owner){owner=next;epoch++;resolution.hidden=true}form.hidden=!!owner;archive.hidden=!owner||!archives().length;status.textContent=owner?'Connexion retrouvée…':'Connexion initiale requise.';if(owner)setTimeout(sync,0)}
+function sessionChanged(session){const next=session?.user?.id||null;if(next!==owner){owner=next;epoch++;resolution.hidden=true}form.hidden=!!owner;cloudArchives.hidden=!owner;archive.hidden=!owner||!archives().length;status.textContent=owner?'Connexion retrouvée…':'Connexion initiale requise.';if(owner)setTimeout(sync,0)}
 client.onSession((event,session)=>sessionChanged(session));
 client.session().then(sessionChanged).catch(e=>status.textContent=e.message);
 form.onsubmit=async e=>{e.preventDefault();try{await client.login(form.elements.email.value.trim(),form.elements.password.value)}catch(e){status.textContent=e.message}finally{form.elements.password.value=''}};
