@@ -1,5 +1,5 @@
 
-const CACHE = 'komptes-v3-4';
+const CACHE = 'komptes-v3-5';
 
 const FILES = [
   './index.html',
