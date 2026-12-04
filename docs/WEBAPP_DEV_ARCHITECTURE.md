@@ -1,0 +1,15 @@
+# WebApp_Dev — architecture commune
+2026-12-04 — orientation validée par Cyril. Mise en production non autorisée avant tests.
+## Portefeuille
+Hop ! (existant), Mon KOMPTE (priorité actuelle), KAR (entretien véhicule), Santé (dépenses et remboursements), Voyage (vacances), autres selon besoins. Suivi poids : prototype abandonné, hors feuille de route.
+## Audit lecture seule
+Projet Hop existant, organisation WebApp_Dev Free. Création projet séparé refusée par limite de projets gratuits. Base 13 735 603 octets, tables public 1 040 384 octets, objets 4 495 426 octets, 2 utilisateurs. 20 tables public avec RLS; aucun grant direct anon relevé. 5 tables techniques sans policy ni grant client. Vue hop_task_state security_invoker. 6 fonctions SQL public, aucune exécutable par anon, seule hop_patch_task exécutable par authenticated. 7 Edge Functions actives, verify_jwt=false : contrôle interne à auditer avant intégration. Alertes pg_net dans public et protection mots de passe compromis désactivée. Quotas réseau non mesurés.
+## Architecture proposée
+Conserver Hop intact. Espaces de données distincts, accès via API serveur contrôlée, droits par utilisateur et application; ne pas confondre RLS propriétaire et isolation applicative. Aucun secret serveur dans GitHub ou navigateur. Santé : données minimales, aucun détail médical partagé, évaluation confidentialité spécifique avant développement. Passerelle avec liste blanche des événements, consentement, identifiant idempotent, journal, source canonique et prévention des boucles. Exemples KAR->Hop échéance, KAR->KOMPTE provision, Santé->KOMPTE reste à charge, Voyage->Hop tâches, Voyage->KOMPTE budget. Aucun échange actif actuellement.
+## Gates
+1. Audit code Edge Functions, authentification, quotas réseau, sauvegarde restaurable et tests Hop.
+2. Préparer migration additive KOMPTE, sans modifier tables, fonctions, configuration ni OAuth Hop.
+3. Tester droits anonymes, utilisateurs distincts, applications distinctes, conflits Mac/iPhone, restauration et non-régression Hop.
+4. Activer synchronisation KOMPTE puis passerelle minimale sur validation des tests.
+5. Futures applications après validation de leurs besoins.
+Aucune donnée réelle ni secret dans ce document public. Aucun changement Supabase effectué. Ce document est la référence commune initiale, à déplacer vers un dépôt d'architecture dédié si disponible, sans créer de copies concurrentes.
