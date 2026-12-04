@@ -4,7 +4,7 @@ const Y=new Date().getFullYear(),types={income:'Revenus',fixed:'Charges fixes',e
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./sw.js").catch(console.warn)}</script>
 <script type="module">
 import {createBudgetClient} from './src/budget-client.js';
-import {reconcile} from './src/reconcile.js';
+import {reconcile} from './src/reconcile.js?v=merge1';
 const client=createBudgetClient('https://xtxefuqzkiwujiodlepy.supabase.co','sb_publishable_jTGU-EJaHJB-It2kivWzHA_Xa19XxHh');
 const form=document.querySelector('#cloud-login'), status=document.querySelector('#cloud-status');
 let busy=false,pending=false,owner=null,epoch=0;
@@ -58,8 +58,20 @@ async function sync(){
  if(epoch!==generation||owner!==who)return;
  if(remote.revision>0&&!validBudget(remote.payload))throw Error('Budget distant invalide');
  const norm=x=>JSON.parse(canonical(x));
- const decision=reconcile(norm(local),norm(remote),base?norm(base):null).action;
+ const outcome=reconcile(norm(local),norm(remote),base?norm(base):null);const decision=outcome.action;
  if(canonical(local)!==canonical(state)){pending=true;return}
+ if(decision==='merge'){
+ if(panel){status.textContent='Fusion disponible — ferme la fiche pour actualiser.';return}
+ const merged=outcome.payload;if(!validBudget(merged))throw Error('Fusion invalide');
+ localStorage.setItem('komptes-conflict-v1:'+who+':'+crypto.randomUUID(),JSON.stringify({local,remote,date:new Date().toISOString()}));
+ const result=await client.write(remote.revision,merged);
+ if(epoch!==generation||owner!==who)return;
+ if(result.conflict){pending=true;return}
+ localStorage.setItem(key,JSON.stringify({revision:result.revision,payload:merged}));
+ if(canonical(local)!==canonical(state)||panel){pending=true;return}
+ localStorage.setItem('komptes-v3',JSON.stringify(merged));state=copy(merged);render();
+ resolution.hidden=true;status.textContent='Synchronisé';return;
+ }
  if(decision==='conflict'){resolution.hidden=false;status.textContent='Conflit : budgets conservés. Aucun écrasement.';return}
  if(decision==='idle'){status.textContent='Connecté — aucun budget réel à transférer.';return}
  if(decision==='confirm-import'&&!confirm('Synchroniser ce budget local avec ton compte ?'))return;
