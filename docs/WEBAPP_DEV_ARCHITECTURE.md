@@ -25,3 +25,6 @@ Sur instruction de poursuivre malgré sauvegarde partielle, migration komptes_pr
 
 ## API fermée et tests SQL — 2026-12-04
 Migration komptes_closed_api appliquée. Fonctions komptes_read/write SECURITY DEFINER, search_path vide, EXECUTE refusé anon/authenticated, liste membres vide. Tests SQL avec claims simulés et sous-transactions annulées : refus non-membre, lecture initiale, création, mise à jour, conflit révision, isolation entre deux identités existantes, rejet demo. Tous réussis ; membres=0, budgets=0 après tests. Pas de test HTTP/JWT réel, ni de concurrence simultanée. Prochaine étape : validation stricte serveur, authentification frontend et activation contrôlée des droits. Source API dans branche dev/komptes-security. Sauvegarde complète et isolation origine navigateur non résolues.
+
+## Activation contrôlée — 2026-12-04
+Migration komptes_enable_member_rpc réussie. Un seul compte existant autorisé, mot de passe configuré. RPC exécutables par authenticated, contrôle membre interne obligatoire, anon interdit. Aucun budget transféré. Identité personnelle non publiée dans ce document. Auth persistante comme Hop, clé de session distincte, aucun OTP. Synchronisation automatique codée sur branche dev/komptes-security, non déployée. Tests navigateur, validation serveur approfondie et isolation même origine restent à traiter.
