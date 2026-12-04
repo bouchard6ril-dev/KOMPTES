@@ -1,5 +1,5 @@
 
-const CACHE = 'komptes-v3-2';
+const CACHE = 'komptes-v3-3';
 
 const FILES = [
   './index.html',
@@ -31,7 +31,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (
     event.request.method !== 'GET' ||
-    new URL(event.request.url).origin !== self.location.origin
+    !event.request.url.startsWith(self.registration.scope)
   ) return;
 
   if (event.request.mode === 'navigate') {
