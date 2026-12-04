@@ -16,3 +16,6 @@ Aucune donnée réelle ni secret dans ce document public. Aucun changement Supab
 
 ## Clarification de périmètre — 2026-12-04
 KAR, Santé, Voyage et leurs interactions sont des pistes exploratoires, non des spécifications ni des engagements. Priorité exclusive actuelle : audit et sécurisation du socle Supabase existant, puis intégration Mon KOMPTE sans régression Hop. Ne pas développer les autres applications ni la passerelle fonctionnelle à ce stade.
+
+## Contrôle sauvegarde — 2026-12-04
+Archive PostgreSQL locale créée par Cyril, format custom gzip, 891 entrées, serveur 17.12, pg_dump 19.0. Catalogue et lecture intégrale pg_restore vers /dev/null réussis selon retour utilisateur ; empreinte SHA-256 enregistrée localement. Restauration réelle non testée, compatibilité retour vers PostgreSQL 17 non démontrée. Objets Storage, secrets et configuration Edge hors couverture. Aucun changement de production. Prochaine étape : préparer migration additive hors production et sécuriser les éléments hors archive avant activation.
