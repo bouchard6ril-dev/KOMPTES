@@ -3,7 +3,7 @@ const Y=new Date().getFullYear(),types={income:'Revenus',fixed:'Charges fixes',e
 
 
 <script type="module">
-import {createBudgetClient} from './src/budget-client.js?v=test2';
+import {createBudgetClient} from './src/budget-client.js?v=archive1';
 import {reconcile} from './src/reconcile.js?v=merge1';
 const client=createBudgetClient('https://xtxefuqzkiwujiodlepy.supabase.co','sb_publishable_jTGU-EJaHJB-It2kivWzHA_Xa19XxHh');
 const form=document.querySelector('#cloud-login'), status=document.querySelector('#cloud-status');
@@ -80,6 +80,10 @@ async function sync(){
  const backupKey='komptes-test-conflict-v1:'+who+':'+crypto.randomUUID();
  localStorage.setItem(backupKey,JSON.stringify(backup));
  if(!localStorage.getItem(backupKey))throw Error('Sauvegarde non vérifiée');
+ if(await client.archive(backupKey.split(':').at(-1),local,remote.payload)!==true)throw Error('Archivage distant non confirmé');
+ if(epoch!==generation||owner!==who||canonical(local)!==canonical(state)||panel){pending=true;return}
+ const latest=await client.read();
+ if(epoch!==generation||owner!==who||canonical(local)!==canonical(state)||panel||canonical(latest)!==canonical(remote)){pending=true;return}
  localStorage.setItem('komptes-test-v3',JSON.stringify(remote.payload));state=copy(remote.payload);
  localStorage.setItem(key,JSON.stringify(remote));render();resolution.hidden=true;archive.hidden=false;
  status.textContent='Synchronisé — version locale divergente conservée dans les archives.';return;
