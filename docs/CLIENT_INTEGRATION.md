@@ -1,0 +1,2 @@
+# Client staging
+Client REST sans dépendance, jeton en mémoire uniquement, connexion par mot de passe si le compte existant le permet. Aucun transfert automatique, aucune activation des droits. URL et clé publiable récupérées via connecteur, pas de clé serveur. Intégration UI, validation serveur complète, expiration/renouvellement de session, liaison compte-budget, conflits et tests HTTP restent nécessaires. Le mode de connexion du compte Hop doit être vérifié avant de choisir le parcours définitif. Même origine GitHub Pages : pas de séparation de sécurité forte.
