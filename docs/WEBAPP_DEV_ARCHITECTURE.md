@@ -13,3 +13,6 @@ Conserver Hop intact. Espaces de données distincts, accès via API serveur cont
 4. Activer synchronisation KOMPTE puis passerelle minimale sur validation des tests.
 5. Futures applications après validation de leurs besoins.
 Aucune donnée réelle ni secret dans ce document public. Aucun changement Supabase effectué. Ce document est la référence commune initiale, à déplacer vers un dépôt d'architecture dédié si disponible, sans créer de copies concurrentes.
+
+## Clarification de périmètre — 2026-12-04
+KAR, Santé, Voyage et leurs interactions sont des pistes exploratoires, non des spécifications ni des engagements. Priorité exclusive actuelle : audit et sécurisation du socle Supabase existant, puis intégration Mon KOMPTE sans régression Hop. Ne pas développer les autres applications ni la passerelle fonctionnelle à ce stade.
