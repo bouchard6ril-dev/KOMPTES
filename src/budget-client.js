@@ -4,6 +4,7 @@ export function createBudgetClient(url,key){
  const client=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'komptes-auth-v1'}});
  async function rpc(name,args){const {data,error}=await client.rpc(name,args);if(error)throw error;return data;}
  return {
+ archive(id,local,remote){return rpc('komptes_prod_archive',{archive_id:id,local_budget:local,remote_budget:remote});},
  async login(email,password){const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;return data.user.id;},
  async session(){const {data,error}=await client.auth.getSession();if(error)throw error;return data.session;},
  onSession(callback){return client.auth.onAuthStateChange((event,session)=>callback(event,session));},
