@@ -22,3 +22,6 @@ Archive PostgreSQL locale créée par Cyril, format custom gzip, 891 entrées, s
 
 ## Migration additive — 2026-12-04
 Sur instruction de poursuivre malgré sauvegarde partielle, migration komptes_private_initial_schema appliquée avec succès. Schéma privé et table budgets, RLS activée, aucun accès client prévu. Aucun changement volontaire aux objets Hop. API et synchronisation non activées. Changelog Supabase inaccessible ; documentation RLS consultée précédemment. Sauvegarde/restauration complète toujours non validée. Ne pas supprimer le schéma s'il contient des données.
+
+## API fermée et tests SQL — 2026-12-04
+Migration komptes_closed_api appliquée. Fonctions komptes_read/write SECURITY DEFINER, search_path vide, EXECUTE refusé anon/authenticated, liste membres vide. Tests SQL avec claims simulés et sous-transactions annulées : refus non-membre, lecture initiale, création, mise à jour, conflit révision, isolation entre deux identités existantes, rejet demo. Tous réussis ; membres=0, budgets=0 après tests. Pas de test HTTP/JWT réel, ni de concurrence simultanée. Prochaine étape : validation stricte serveur, authentification frontend et activation contrôlée des droits. Source API dans branche dev/komptes-security. Sauvegarde complète et isolation origine navigateur non résolues.
