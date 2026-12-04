@@ -8,7 +8,7 @@ export function createBudgetClient(url,key){
  async session(){const {data,error}=await client.auth.getSession();if(error)throw error;return data.session;},
  onSession(callback){return client.auth.onAuthStateChange((event,session)=>callback(event,session));},
  async logout(){const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;},
- read(){return rpc('komptes_read',{});},
- write(revision,budget){if(!Number.isSafeInteger(revision)||revision<0||budget?.demo!==false||!Array.isArray(budget.items)||!Array.isArray(budget.gains))throw Error('Budget invalide');return rpc('komptes_write',{expected_revision:revision,budget});}
+ read(){return rpc('komptes_test_read',{});},
+ write(revision,budget){if(!Number.isSafeInteger(revision)||revision<0||budget?.demo!==false||!Array.isArray(budget.items)||!Array.isArray(budget.gains))throw Error('Budget invalide');return rpc('komptes_test_write',{expected_revision:revision,budget});}
  };
 }
