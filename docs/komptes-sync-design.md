@@ -1,0 +1,6 @@
+# Mon KOMPTE — synchronisation (projet, non déployé)
+Source V3.4 : blob 1844fc2789dff3da5554fe0d404b6ceacc765344.
+Schéma proposé : [komptes-schema-draft.sql](komptes-schema-draft.sql). Une ligne JSON par propriétaire, révision optimiste. Aucune exposition directe de la table. API serveur à concevoir avec vérification du JWT, liste d'accès KOMPTE, validation stricte du contenu et écriture atomique conditionnée à la révision. Refuser les conflits, préserver les deux versions, jamais de remplacement silencieux. Pas de données fictives envoyées. Import initial explicite, export local préalable. Sessions et caches distincts, mais GitHub Pages partage la même origine avec Hop : pas d'isolation navigateur forte par chemin. Évaluer une origine distincte avant activation.
+Audit V3.4 : interpolation HTML non échappée de d.e et d.id, validation import superficielle. Corriger et tester avant toute synchronisation.
+Tests requis : accès anonyme refusé, autre utilisateur refusé, concurrence de deux clients, import malformé, changement de compte, perte réseau, restauration, non-régression Hop.
+Sauvegarde DB locale lisible, restauration non testée, objets Storage et secrets non sauvegardés. Changelog Supabase inaccessible lors de cette préparation ; documentation RLS consultée via connecteur. Aucun DDL exécuté, aucun frontend modifié, aucune donnée privée déposée.
