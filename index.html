@@ -12,6 +12,9 @@ const canonical=x=>JSON.stringify(x, function(k,v){return v&&typeof v==='object'
 const copy=x=>JSON.parse(JSON.stringify(x));
 const resolution=document.createElement('button');
 resolution.type='button';resolution.textContent='Résoudre le conflit';resolution.hidden=true;status.after(resolution);
+const archive=document.createElement('button');archive.type='button';archive.textContent='Exporter les versions conservées';archive.hidden=true;resolution.after(archive);
+function archives(){return owner?Object.keys(localStorage).filter(k=>k.startsWith('komptes-conflict-v1:'+owner+':')):[]}
+archive.onclick=()=>{try{const versions=archives().map(k=>JSON.parse(localStorage.getItem(k)));const url=URL.createObjectURL(new Blob([JSON.stringify(versions,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='KOMPTES-versions-conservees.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){status.textContent='Export impossible : '+e.message}};
 let resolving=false;
 resolution.onclick=async()=>{
  if(busy||resolving||!owner||panel||!navigator.onLine||!storage||localReadFailed)return;
@@ -71,7 +74,18 @@ async function sync(){
  localStorage.setItem('komptes-v3',JSON.stringify(merged));state=copy(merged);localStorage.setItem(key,JSON.stringify({revision:result.revision,payload:merged}));render();
  resolution.hidden=true;status.textContent='Synchronisé';return;
  }
- if(decision==='conflict'){resolution.hidden=false;status.textContent='Conflit : budgets conservés. Aucun écrasement.';return}
+ if(decision==='conflict'){
+ if(bound===who&&base&&remote.revision>base.revision&&remote.payload&&local.demo===false&&!panel){
+ const backup={local,remote,base,date:new Date().toISOString()};
+ const backupKey='komptes-conflict-v1:'+who+':'+crypto.randomUUID();
+ localStorage.setItem(backupKey,JSON.stringify(backup));
+ if(!localStorage.getItem(backupKey))throw Error('Sauvegarde non vérifiée');
+ localStorage.setItem('komptes-v3',JSON.stringify(remote.payload));state=copy(remote.payload);
+ localStorage.setItem(key,JSON.stringify(remote));render();resolution.hidden=true;archive.hidden=false;
+ status.textContent='Synchronisé — version locale divergente conservée dans les archives.';return;
+ }
+ resolution.hidden=false;status.textContent='Conflit : budgets conservés. Aucun écrasement.';return
+ }
  if(decision==='idle'){status.textContent='Connecté — aucun budget réel à transférer.';return}
  if(decision==='confirm-import'&&!confirm('Synchroniser ce budget local avec ton compte ?'))return;
  if(decision==='download'||decision==='confirm-download'){
@@ -94,7 +108,7 @@ async function sync(){
  }catch(e){status.textContent='Synchronisation suspendue : '+e.message}
  finally{busy=false;if(pending){pending=false;setTimeout(sync,0)}}
 }
-function sessionChanged(session){const next=session?.user?.id||null;if(next!==owner){owner=next;epoch++;resolution.hidden=true}form.hidden=!!owner;status.textContent=owner?'Connexion retrouvée…':'Connexion initiale requise.';if(owner)setTimeout(sync,0)}
+function sessionChanged(session){const next=session?.user?.id||null;if(next!==owner){owner=next;epoch++;resolution.hidden=true}form.hidden=!!owner;archive.hidden=!owner||!archives().length;status.textContent=owner?'Connexion retrouvée…':'Connexion initiale requise.';if(owner)setTimeout(sync,0)}
 client.onSession((event,session)=>sessionChanged(session));
 client.session().then(sessionChanged).catch(e=>status.textContent=e.message);
 form.onsubmit=async e=>{e.preventDefault();try{await client.login(form.elements.email.value.trim(),form.elements.password.value)}catch(e){status.textContent=e.message}finally{form.elements.password.value=''}};
