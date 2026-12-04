@@ -31,3 +31,6 @@ Migration komptes_enable_member_rpc réussie. Un seul compte existant autorisé,
 
 ## Validation Mac/iPhone — 2026-12-04
 Les sept étapes du scénario bidirectionnel ont été confirmées OK par Cyril. Vérification SQL indépendante : table test_budgets, révision 4, un poste Assurance TEST à 65 EUR ; table budgets réelle vide. Preview /KOMPTES/test/ avec clés locales et RPC distinctes. Correction fermeture de fiche intégrée à main/test et dev/komptes-security. Restent tests hors connexion, conflit simultané, non-régression Hop et publication finale. Ne pas supprimer le budget local ni les sessions existantes.
+
+## Validation complémentaire — 2026-12-04
+Hors connexion : six étapes confirmées par Cyril, montant distant 75 EUR, révision 5, un poste. Conflit : premier essai séquentiel (85 puis 95 dans historique), second essai message de conflit confirmé, distant 95 EUR révision 10, production vide. CAS SQL testé avec rollback. Résolution explicite ajoutée dans test/index.html (8aa606895259ed6b2754b606bb988ff00a6d64f6) et dev/index.html (4338f6178a6a116fb8a8cfe2142502581ba6d70c). Sauvegarde locale des deux versions avant choix, contrôle révision, dialogue natif provisoire. Tests de résolution sur appareils et non-régression fonctionnelle Hop restent requis. Manifest Hop relu inchangé. Aucun déploiement production autorisé à ce stade.
