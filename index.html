@@ -67,9 +67,8 @@ async function sync(){
  const result=await client.write(remote.revision,merged);
  if(epoch!==generation||owner!==who)return;
  if(result.conflict){pending=true;return}
- localStorage.setItem(key,JSON.stringify({revision:result.revision,payload:merged}));
- if(canonical(local)!==canonical(state)||panel){pending=true;return}
- localStorage.setItem('komptes-v3',JSON.stringify(merged));state=copy(merged);render();
+ if(canonical(local)!==canonical(state)||panel){status.textContent='Fusion distante enregistrée — modifications locales conservées.';pending=true;return}
+ localStorage.setItem('komptes-v3',JSON.stringify(merged));state=copy(merged);localStorage.setItem(key,JSON.stringify({revision:result.revision,payload:merged}));render();
  resolution.hidden=true;status.textContent='Synchronisé';return;
  }
  if(decision==='conflict'){resolution.hidden=false;status.textContent='Conflit : budgets conservés. Aucun écrasement.';return}
