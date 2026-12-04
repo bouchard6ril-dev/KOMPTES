@@ -27,9 +27,7 @@ resolution.onclick=async()=>{
  const backup={local,remote,date:new Date().toISOString()};
  const backupKey='komptes-conflict-v1:'+who+':'+crypto.randomUUID();
  localStorage.setItem(backupKey,JSON.stringify(backup));
- const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
- const link=document.createElement('a');link.href=url;link.download='KOMPTES-conflit.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
- if(!confirm('Les deux versions ont été sauvegardées localement. Confirmer le choix ?'))return;
+ if(!confirm('Les deux versions sont sauvegardées dans cet appareil. Confirmer le choix ?')){status.textContent='Résolution annulée — versions conservées.';return;}
  const key='komptes-base-v1:'+who;
  if(choice==='1'){
  const result=await client.write(remote.revision,local);
@@ -38,7 +36,7 @@ resolution.onclick=async()=>{
  localStorage.setItem(key,JSON.stringify({revision:result.revision,payload:local}));
  }else{
  const latest=await client.read();
- if(owner!==who||epoch!==generation||canonical(local)!==canonical(state)||panel)return;
+ if(owner!==who||epoch!==generation||canonical(local)!==canonical(state)||panel)throw Error('État local modifié pendant la résolution');
  if(canonical(latest)!==canonical(remote))throw Error('Le budget distant a changé. Recommence la résolution.');
  localStorage.setItem('komptes-v3',JSON.stringify(remote.payload));state=copy(remote.payload);render();
  localStorage.setItem(key,JSON.stringify(remote));
