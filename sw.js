@@ -1,5 +1,5 @@
 
-const CACHE = 'komptes-v3-6';
+const CACHE = 'komptes-v3-7';
 
 const FILES = [
   './index.html',
@@ -37,6 +37,7 @@ self.addEventListener('fetch', event => {
     !event.request.url.startsWith(self.registration.scope)
   ) return;
 
+  if (new URL(event.request.url).pathname.startsWith(new URL('./test/',self.registration.scope).pathname)) return;
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(new URL('./index.html', self.registration.scope))
@@ -47,6 +48,6 @@ self.addEventListener('fetch', event => {
 
   event.respondWith(
     fetch(event.request)
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request,{ignoreSearch:true}))
   );
 });
