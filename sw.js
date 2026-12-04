@@ -1,8 +1,10 @@
 
-const CACHE = 'komptes-v3-5';
+const CACHE = 'komptes-v3-6';
 
 const FILES = [
   './index.html',
+  './src/budget-client.js',
+  './src/reconcile.js',
   './manifest.webmanifest',
   './assets/icon-192.png',
   './assets/icon-512.png',
