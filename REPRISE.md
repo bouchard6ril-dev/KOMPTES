@@ -1,2 +1,5 @@
 # Reprise KOMPTES
 Version de dépôt 3.1. Source de départ : V3 autonome. Référence graphique V2 validée. Données de démonstration uniquement. Pas de backend ni de déploiement vérifié. Prochaine action : publier sur GitHub Pages puis tester. Voir README, ROADMAP et CHANGELOG. Ne jamais déposer de données financières, contrats, exports ou secrets dans GitHub.
+
+## 2026-12-04 — V3.3
+Identité Mon KOMPTE Tropical Sunset LOCKED : logo-principal.png (baseline), icone-kompte.png, icone-k-mangue.png. Originaux PNG RGBA validés, ne pas régénérer. Archive Mon_KOMPTE_assets_valides.zip préparée avec dérivés icon-192.png et icon-512.png ; transfert binaire vers GitHub non effectué. Le bandeau attend assets/logo-principal.png et dispose d'un repli texte. Service worker limité au scope /KOMPTES/. Stockage komptes-v3 inchangé. Prochaine action : déposer les assets, vérifier Pages et installation indépendante Mac/iPhone, puis authentification Supabase privée et RLS selon ROADMAP.md. Ne pas modifier Hop ni supprimer les données locales. Aucun test navigateur effectué pour V3.3.
