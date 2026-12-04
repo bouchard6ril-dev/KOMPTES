@@ -28,3 +28,6 @@ Migration komptes_closed_api appliquée. Fonctions komptes_read/write SECURITY D
 
 ## Activation contrôlée — 2026-12-04
 Migration komptes_enable_member_rpc réussie. Un seul compte existant autorisé, mot de passe configuré. RPC exécutables par authenticated, contrôle membre interne obligatoire, anon interdit. Aucun budget transféré. Identité personnelle non publiée dans ce document. Auth persistante comme Hop, clé de session distincte, aucun OTP. Synchronisation automatique codée sur branche dev/komptes-security, non déployée. Tests navigateur, validation serveur approfondie et isolation même origine restent à traiter.
+
+## Validation Mac/iPhone — 2026-12-04
+Les sept étapes du scénario bidirectionnel ont été confirmées OK par Cyril. Vérification SQL indépendante : table test_budgets, révision 4, un poste Assurance TEST à 65 EUR ; table budgets réelle vide. Preview /KOMPTES/test/ avec clés locales et RPC distinctes. Correction fermeture de fiche intégrée à main/test et dev/komptes-security. Restent tests hors connexion, conflit simultané, non-régression Hop et publication finale. Ne pas supprimer le budget local ni les sessions existantes.
