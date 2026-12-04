@@ -1,11 +1,12 @@
 
-const CACHE = 'komptes-v3-3';
+const CACHE = 'komptes-v3-4';
 
 const FILES = [
   './index.html',
   './manifest.webmanifest',
   './assets/icon-192.png',
-  './assets/icon-512.png'
+  './assets/icon-512.png',
+  './assets/logo-principal.png'
 ];
 
 self.addEventListener('install', event => {
