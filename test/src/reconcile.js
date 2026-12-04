@@ -24,6 +24,7 @@ export function reconcile(local,remote,base){
  if(!remote||!Number.isSafeInteger(remote.revision)||remote.revision<0)throw Error('Révision distante invalide');
  if(remote.revision===0)return base?{action:'conflict'}:local?.demo===false?{action:'confirm-import'}:{action:'idle'};
  if(!remote.payload||remote.payload.demo!==false)throw Error('Budget distant invalide');
+ if(base&&(remote.revision<base.revision||(remote.revision===base.revision&&!equal(remote.payload,base.payload))))throw Error('Révision distante incohérente');
  if(local?.demo===true)return {action:'confirm-download'};
  if(equal(local,remote.payload))return {action:'ack'};
  if(!base)return {action:'conflict'};
