@@ -18,3 +18,6 @@ Retour utilisateur positif (« et bie voilà ! ») sur la maquette Tropical Suns
 
 ### Référence graphique TEST Sunset 9
 Retour utilisateur positif (« beaucoup mieux ») sur test/sunset9.html, commit 25258c2bd8221f745f64a6761cf8e897b9c46472. Ressources originales dans test/sunset-original.css. Préserver paysage océanique continu, logo sans cartouche ni halo, luminosité et quatre tuiles. Ne pas modifier ces éléments sans accord. Prochaine priorité : simplification des interactions. Prototype isolé, non validé pour production.
+
+### Sunset 10 — validation utilisateur 05/12/2026
+Prototype test/sunset10.html, commit 1c9984cde27226a841744e5ae5aefb817721966b. Les quatre tests utilisateur sont validés : navigation par tuile, modification électricité, ajout dans Mes envies, recalcul du reste à vivre. Préserver la référence graphique Sunset 9. Prochaine étape : intégrer la nouvelle UX dans une branche de recette avec les fonctionnalités et la synchronisation V3.7, vérifier non-régression et isolation des données avant promotion. Production inchangée. Validation actuelle limitée au prototype local.
