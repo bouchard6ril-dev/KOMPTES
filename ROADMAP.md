@@ -21,3 +21,6 @@ Retour utilisateur positif (« beaucoup mieux ») sur test/sunset9.html, commit 
 
 ### Sunset 10 — validation utilisateur 05/12/2026
 Prototype test/sunset10.html, commit 1c9984cde27226a841744e5ae5aefb817721966b. Les quatre tests utilisateur sont validés : navigation par tuile, modification électricité, ajout dans Mes envies, recalcul du reste à vivre. Préserver la référence graphique Sunset 9. Prochaine étape : intégrer la nouvelle UX dans une branche de recette avec les fonctionnalités et la synchronisation V3.7, vérifier non-régression et isolation des données avant promotion. Production inchangée. Validation actuelle limitée au prototype local.
+
+### V3.8 recette synchronisée — 05/12/2026
+Candidat test/recette38.html, commit 767feb2a022056e663d744bb6e93094d9ec4d9d8. Utilisateur confirme les cinq tests : budget identique Mac/iPhone, modification électricité Mac 110 €, propagation iPhone, modification iPhone 115 €, propagation Mac. Validation bidirectionnelle en TEST. Production V3.7 inchangée. Avant promotion : non-régression hors ligne, conflit/archives, fonctions avancées, contrôle des clés et RPC PROD, stratégie cache PWA et retour arrière. Ne pas transférer le budget TEST en PROD.
