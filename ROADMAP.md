@@ -12,3 +12,6 @@ Demande utilisateur : simplifier les parcours qui nécessitent 3 ou 4 étapes. A
 
 ### Direction UX immersive V3.8
 Exigence utilisateur : « je veux une experience immersive ». Pistes de conception à valider : tableau de bord vivant, feedback immédiat, édition directe, détails progressifs, animations utiles et sobres respectant prefers-reduced-motion, visualisation des objectifs et recommandations contextuelles non intrusives. Préserver la palette Tropical Sunset, les assets verrouillés, la compacité mobile et la synchronisation validée. Ne pas ajouter de friction, de gamification culpabilisante ni de navigation superflue. Prototyper hors production.
+
+### Direction artistique approuvée — 2026-12-05
+Retour utilisateur positif (« et bie voilà ! ») sur la maquette Tropical Sunset immersive : paysage panoramique coucher de soleil, jauge circulaire centrale, quatre tuiles photographiques plein fond, textes et montants superposés, profondeur, couleurs turquoise/mangue/corail/prune. Rejet des pictogrammes, photographies clichés et esthétique rétro. Conserver le logo officiel verrouillé. Maquette de référence, non interface fonctionnelle validée. Asset : immersive_app_ui_mockup_tropical_sunset_gradient.png (copie durable GitHub non encore établie).
