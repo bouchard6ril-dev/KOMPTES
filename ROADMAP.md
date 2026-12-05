@@ -9,3 +9,6 @@ Ne pas modifier l'identité V2 sans validation. Aucun devis fictif présenté co
 
 ## Priorité UX avant étape 3 — 2026-12-05
 Demande utilisateur : simplifier les parcours qui nécessitent 3 ou 4 étapes. Auditer les interactions existantes sur Mac et smartphone, viser 1 à 2 interactions pour les actions courantes (hors saisie), édition directe des montants, ajout rapide, historique et provisions accessibles depuis les postes, sauvegarde automatique des saisies valides. Garder les protections des opérations destructives, identité visuelle validée et synchronisation V3.7. Développer et tester hors production avant publication. Les solutions UX précises restent à valider.
+
+### Direction UX immersive V3.8
+Exigence utilisateur : « je veux une experience immersive ». Pistes de conception à valider : tableau de bord vivant, feedback immédiat, édition directe, détails progressifs, animations utiles et sobres respectant prefers-reduced-motion, visualisation des objectifs et recommandations contextuelles non intrusives. Préserver la palette Tropical Sunset, les assets verrouillés, la compacité mobile et la synchronisation validée. Ne pas ajouter de friction, de gamification culpabilisante ni de navigation superflue. Prototyper hors production.
