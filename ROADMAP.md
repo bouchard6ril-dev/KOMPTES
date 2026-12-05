@@ -15,3 +15,6 @@ Exigence utilisateur : « je veux une experience immersive ». Pistes de concept
 
 ### Direction artistique approuvée — 2026-12-05
 Retour utilisateur positif (« et bie voilà ! ») sur la maquette Tropical Sunset immersive : paysage panoramique coucher de soleil, jauge circulaire centrale, quatre tuiles photographiques plein fond, textes et montants superposés, profondeur, couleurs turquoise/mangue/corail/prune. Rejet des pictogrammes, photographies clichés et esthétique rétro. Conserver le logo officiel verrouillé. Maquette de référence, non interface fonctionnelle validée. Asset : immersive_app_ui_mockup_tropical_sunset_gradient.png (copie durable GitHub non encore établie).
+
+### Référence graphique TEST Sunset 9
+Retour utilisateur positif (« beaucoup mieux ») sur test/sunset9.html, commit 25258c2bd8221f745f64a6761cf8e897b9c46472. Ressources originales dans test/sunset-original.css. Préserver paysage océanique continu, logo sans cartouche ni halo, luminosité et quatre tuiles. Ne pas modifier ces éléments sans accord. Prochaine priorité : simplification des interactions. Prototype isolé, non validé pour production.
