@@ -44,3 +44,11 @@ Module reconcile.js identique TEST/dev, blob 7d59e96256a3c75c6dd26c77e9a01eae547
 
 ## 2026-12-05 — Archives de conflits
 Migrations `komptes_private_conflict_archives` et `komptes_archive_recovery` appliquées. Tables privées test_archives/prod_archives, RLS, RPC réservées aux membres, RPC production non ouvertes. Test SQL transactionnel: écriture, idempotence, liste, récupération exacte, refus non-membre; rollback, zéro archive test et zéro budget production. Frontend TEST main 01f8fe5442165148549819fde765b097803a2463; branche dev 40229a6e04c9952226c35ecbed4005f60c0233ee. Archivage distant confirmé avant remplacement automatique, version distante prioritaire en cas de divergence incompatible. Export distant disponible, restauration directe non implémentée. Tests navigateur Mac/iPhone de fusion et archivage, contrôle Hop et ouverture production restent à faire. Les archives locales antérieures ne sont pas automatiquement migrées. Ne pas fusionner la PR avant validation.
+
+
+## Validation production — 2026-12-05
+- Fusion PR #1 : cea662772fd840055820ea2297fc41171ccde4c1.
+- Tests utilisateur validés : synchronisation bidirectionnelle automatique (polling 5 s au premier plan), conflit 150/180 avec archive distante vérifiée SQL (révision TEST 17), non-régression Hop.
+- Production : RPC archives autorisées authenticated, anon interdit. Adoption explicite du budget existant avec sauvegarde locale : commit 635821f2c64697bffa3cc0c53e83370754e0e133. SQL confirme 1 budget production, révision 1, 2026-12-05 00:28:28 UTC. Utilisateur confirme synchronisation Mac/iPhone en production.
+- URL canonique : https://bouchard6ril-dev.github.io/KOMPTES/ . Ne pas effacer le stockage local. Les données TEST restent isolées.
+- Limites : archive exportable mais restauration directe non implémentée ; restauration intégrale sauvegarde DB non testée ; sources SQL des migrations archives à consolider. Prochaine étape roadmap : historique, cycles, provisions, échéances et notifications.
