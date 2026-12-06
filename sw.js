@@ -1,5 +1,5 @@
 
-const CACHE = 'komptes-v3-7';
+const CACHE = 'komptes-v3-8';
 
 const FILES = [
   './index.html',
@@ -8,7 +8,11 @@ const FILES = [
   './manifest.webmanifest',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './assets/logo-principal.png'
+  './assets/logo-principal.png',
+  './assets/horizon-explore.webp',
+  './assets/horizon-dates.webp',
+  './assets/horizon-evolution.webp',
+  './assets/horizon-gains.webp'
 ];
 
 self.addEventListener('install', event => {
