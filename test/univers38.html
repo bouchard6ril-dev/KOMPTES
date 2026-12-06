@@ -21,7 +21,7 @@ async function discoverHab(box,out,b){
  const wrap=add(out,'div','');wrap.className='hab-matrix-wrap';
  const table=add(wrap,'table','');table.className='hab-matrix';const head=table.createTHead().insertRow();['Critères','Contrat actuel',...selected.map(x=>x.name)].forEach(v=>add(head,'th',v));
  const body=table.createTBody();const line=(label,current,fn)=>{const tr=body.insertRow();add(tr,'th',label);add(tr,'td',current);selected.forEach(x=>add(tr,'td',fn(x)))};
- line('Tarif annuel',Number(box.dataset.annual).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}),x=>x.indicative?money(x.indicative.annual)+' / an ('+x.indicative.kind+')':'Devis nécessaire');
+ line('Tarif annuel',Number(box.dataset.annual).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}),x=>x.indicative?(x.indicative.kind==='promotion possible'?'Promotion — voir conditions':money(x.indicative.annual)+' / an ('+x.indicative.kind+')'):'Devis nécessaire');
  line('Gain annuel potentiel','—',()=> 'À calculer');line('Gain mensuel potentiel','—',()=> 'À calculer');
  for(const g of (box.dataset.domain?[...new Set(selected.flatMap(x=>x.mentioned))]:['incendie','dégâts des eaux','responsabilité civile','vol']))line(g,'À vérifier',x=>x.mentioned.includes(g)?'Mentionnée':'À vérifier');
  if(!box.dataset.domain||['auto','habitation'].includes(box.dataset.domain))line('Franchise','À vérifier',()=> 'À vérifier');line('Conclusion','Référence',()=> 'Équivalence à vérifier');
