@@ -15,13 +15,13 @@ async function discoverHab(box,out,b){
  add(out,'h4','Résultats de mon étude comparative');
  if(!result.offers?.length){add(out,'p','Aucune offre accessible actuellement. Réessaie ultérieurement.');return}
  const profile=box.querySelector('.hab-profile');if(profile)profile.open=false;
- const publicPrice=x=>{for(const snippet of x.examples||[]){const m=snippet.match(/(\d{1,4}(?:[,.]\d{1,2})?)\s*€\s*(\/\s*mois|par mois|\/\s*an|par an)\b/i);if(m){const value=Number(m[1].replace(',','.'));if(value>0)return {annual:value*(/mois/i.test(m[2])?12:1),snippet};}}return null};
+ const publicPrice=x=>{const prices=[];for(const snippet of x.examples||[]){for(const m of snippet.matchAll(/(?<![\d.,])(\d{1,4}(?:[,.]\d{1,2})?)\s*€\s*(\/\s*mois|par mois|\/\s*an|par an)\b/gi)){const value=Number(m[1].replace(',','.'));if(value<=0)continue;const context=snippet.slice(Math.max(0,m.index-65),m.index+m[0].length+85);const kind=/promo|pendant|premiers? mois|offert|puis|remise/i.test(context)?'promotion possible':/à partir|dès\s|minimum/i.test(context)?'prix d’appel':'exemple public';prices.push({annual:value*(/mois/i.test(m[2])?12:1),kind,snippet});}}return prices.find(p=>p.kind==='exemple public')||prices.find(p=>p.kind==='prix d’appel')||prices[0]||null};
  const preferred=box.querySelector('.hab-preferred')?.value||'';const ranked=result.offers.map(x=>({...x,indicative:publicPrice(x)})).sort((a,b)=>Number(b.name===preferred)-Number(a.name===preferred)||Number(!!b.indicative)-Number(!!a.indicative)||b.mentioned.length-a.mentioned.length);const selected=ranked.slice(0,3);if(preferred&&!ranked.some(x=>x.name===preferred))add(out,'p',preferred+' : informations indisponibles actuellement.');
  const money=v=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
  const wrap=add(out,'div','');wrap.className='hab-matrix-wrap';
  const table=add(wrap,'table','');table.className='hab-matrix';const head=table.createTHead().insertRow();['Critères','Contrat actuel',...selected.map(x=>x.name)].forEach(v=>add(head,'th',v));
  const body=table.createTBody();const line=(label,current,fn)=>{const tr=body.insertRow();add(tr,'th',label);add(tr,'td',current);selected.forEach(x=>add(tr,'td',fn(x)))};
- line('Tarif annuel',Number(box.dataset.annual).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}),x=>x.indicative?money(x.indicative.annual)+' / an (indicatif)':'Devis nécessaire');
+ line('Tarif annuel',Number(box.dataset.annual).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}),x=>x.indicative?money(x.indicative.annual)+' / an ('+x.indicative.kind+')':'Devis nécessaire');
  line('Gain annuel potentiel','—',()=> 'À calculer');line('Gain mensuel potentiel','—',()=> 'À calculer');
  for(const g of (box.dataset.domain?[...new Set(selected.flatMap(x=>x.mentioned))]:['incendie','dégâts des eaux','responsabilité civile','vol']))line(g,'À vérifier',x=>x.mentioned.includes(g)?'Mentionnée':'À vérifier');
  if(!box.dataset.domain||['auto','habitation'].includes(box.dataset.domain))line('Franchise','À vérifier',()=> 'À vérifier');line('Conclusion','Référence',()=> 'Équivalence à vérifier');
