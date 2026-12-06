@@ -6,7 +6,7 @@ Priorité décidée par Cyril : finaliser et valider les résultats du benchmark
 - [x] Validation des tarifs et doublons (30b02ff).
 - [x] Conclusions prudentes calculées côté application (e4f3ce4).
 - [x] Endpoint structuré isolé déployé : komptes-test-benchmark-v2 (73b8473).
-- [ ] Raccordement TEST et recette authentifiée du JSON structuré.
+- [x] Raccordement TEST et recette authentifiée du JSON structuré : commit d824ff1, confirmation utilisateur le 6 décembre 2026.
 - [ ] Recherche automatique d'offres réelles, sources et dates vérifiables ; devis requis si prix personnalisé indisponible. Aucun tarif inventé.
 - [ ] Recette comparative : garanties, franchises, exclusions, économies, actions, persistance et synchronisation.
 - [ ] Validation explicite par Cyril des résultats et de l'UX.
