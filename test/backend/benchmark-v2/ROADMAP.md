@@ -24,3 +24,6 @@ Contraintes : production V3.7 intacte, identité Tropical Sunset conservée, auc
 
 ## Suivi opérationnel
 Onglet KOMPTES du Google Sheets Applis - Feuille de route : https://docs.google.com/spreadsheets/d/1S1HIWxnurVKxUUe6IJ5LLP6Qv84xi_WxbYwLGEjTimE/edit#gid=93827 . Tableau KOMPTES_Roadmap, références stables. Mettre à jour les statuts, notes et dates à chaque évolution vérifiée du projet ; ajouter les nouvelles actions au tableau. Le registre Sheets sert au pilotage, GitHub conserve les preuves techniques.
+
+## Cadrage fonctionnel validé par Cyril — 2026-12-06
+KOMPTES détecte des opportunités, sans ambition d'exhaustivité. Remonter quelques offres pertinentes avec assureur, tarif réel ou indicatif si disponible, principales garanties, points de vigilance essentiels et lien officiel pour approfondir. Ne pas rechercher systématiquement tous les détails contractuels. Aucun prix inventé, aucune équivalence garantie sur données partielles. La souscription officielle se fait hors KOMPTES ; seule l'actualisation du budget après confirmation du contrat réel reste interne. Cible indicative proposée : 3 à 5 offres, sans quota obligatoire. Prioriser un parcours fonctionnel de bout en bout plutôt que le perfectionnement excessif du comparateur.
