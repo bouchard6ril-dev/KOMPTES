@@ -1,0 +1,23 @@
+# Benchmark — feuille de route validée le 6 décembre 2026
+
+Priorité décidée par Cyril : finaliser et valider les résultats du benchmark habitation avant de développer l'importation des contrats.
+
+## Phase 1 — pilote habitation
+- [x] Validation des tarifs et doublons (30b02ff).
+- [x] Conclusions prudentes calculées côté application (e4f3ce4).
+- [x] Endpoint structuré isolé déployé : komptes-test-benchmark-v2 (73b8473).
+- [ ] Raccordement TEST et recette authentifiée du JSON structuré.
+- [ ] Recherche automatique d'offres réelles, sources et dates vérifiables ; devis requis si prix personnalisé indisponible. Aucun tarif inventé.
+- [ ] Recette comparative : garanties, franchises, exclusions, économies, actions, persistance et synchronisation.
+- [ ] Validation explicite par Cyril des résultats et de l'UX.
+
+## Phase 2 — intégration du contrat (après validation phase 1)
+- [ ] Import PDF/photo/scan et saisie manuelle guidée dès la création ou ultérieurement.
+- [ ] Extraction structurée, minimisation des données personnelles, validation utilisateur et provenance par champ.
+- [ ] Conservation privée et synchronisation sécurisée, détection des évolutions tarifaires.
+
+## Phase 3 — généralisation
+- [ ] Décliner les critères par poste : auto, mutuelle, énergie, internet, téléphonie, abonnements, etc.
+- [ ] Recette par domaine avant production.
+
+Contraintes : production V3.7 intacte, identité Tropical Sunset conservée, aucun coût API nouveau sans accord, aucune économie confirmée sans validation réelle. Endpoint v2 actif mais non testé en session authentifiée au moment de cette note. L'endpoint v1 reste utilisé par l'interface.
