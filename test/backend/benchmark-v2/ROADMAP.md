@@ -20,4 +20,7 @@ Priorité décidée par Cyril : finaliser et valider les résultats du benchmark
 - [ ] Décliner les critères par poste : auto, mutuelle, énergie, internet, téléphonie, abonnements, etc.
 - [ ] Recette par domaine avant production.
 
-Contraintes : production V3.7 intacte, identité Tropical Sunset conservée, aucun coût API nouveau sans accord, aucune économie confirmée sans validation réelle. Endpoint v2 actif mais non testé en session authentifiée au moment de cette note. L'endpoint v1 reste utilisé par l'interface.
+Contraintes : production V3.7 intacte, identité Tropical Sunset conservée, aucun coût API nouveau sans accord, aucune économie confirmée sans validation réelle. Endpoint v2 raccordé et validé par Cyril. Exploration manuelle supprimée (60a8079). Recherche automatique encore à développer.
+
+## Suivi opérationnel
+Onglet KOMPTES du Google Sheets Applis - Feuille de route : https://docs.google.com/spreadsheets/d/1S1HIWxnurVKxUUe6IJ5LLP6Qv84xi_WxbYwLGEjTimE/edit#gid=93827 . Tableau KOMPTES_Roadmap, références stables. Mettre à jour les statuts, notes et dates à chaque évolution vérifiée du projet ; ajouter les nouvelles actions au tableau. Le registre Sheets sert au pilotage, GitHub conserve les preuves techniques.
