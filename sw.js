@@ -1,8 +1,9 @@
 
-const CACHE = 'komptes-v3-8';
+const CACHE = 'komptes-v3-8-visual1';
 
 const FILES = [
   './index.html',
+  './test/sunset-original.css',
   './src/budget-client.js',
   './src/reconcile.js',
   './manifest.webmanifest',
@@ -41,7 +42,7 @@ self.addEventListener('fetch', event => {
     !event.request.url.startsWith(self.registration.scope)
   ) return;
 
-  if (new URL(event.request.url).pathname.startsWith(new URL('./test/',self.registration.scope).pathname)) return;
+  if (new URL(event.request.url).pathname.startsWith(new URL('./test/',self.registration.scope).pathname) && new URL(event.request.url).pathname !== new URL('./test/sunset-original.css',self.registration.scope).pathname) return;
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(new URL('./index.html', self.registration.scope))
