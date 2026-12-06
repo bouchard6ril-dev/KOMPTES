@@ -17,9 +17,9 @@ const r=await fetch(s.url,{redirect:"error",signal:AbortSignal.timeout(10000)});
 if(!r.ok||!r.headers.get("content-type")?.includes("text/html"))return null;
 const reader=r.body!.getReader();let size=0,html="";const decoder=new TextDecoder();
 while(size<1500000){const {done,value}=await reader.read();if(done)break;size+=value.length;html+=decoder.decode(value,{stream:true});}await reader.cancel();
-const plain=html.replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;|&#8239;/g," ").replace(/&euro;|&#8364;/g,"€").replace(/\s+/g," ");
+const plain=html.replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;|&#8239;/g," ").replace(/&euro;|&#8364;|&#x20ac;/gi,"€").replace(/&agrave;/gi,"à").replace(/&eacute;/gi,"é").replace(/&#8239;|&#x202f;/gi," ").replace(/\s+/g," ");
 if(domain==='habitation'&&!/assurance habitation/i.test(plain))return null;
-const snippets=[...plain.matchAll(/(?:\d{1,4}(?:[,.]\d{1,2})?\s*€\s*(?:\/\s*mois|par mois))/gi)].slice(0,4).map(m=>plain.slice(Math.max(0,m.index!-90),m.index!+180));
+const snippets=[...plain.matchAll(/(?<![\d.,])\d{1,4}(?:[,.]\d{1,2})?\s*(?:€|euros?)\s*(?:\/\s*(?:mois|an|année)|par\s+(?:mois|an|année)|mensuels?|annuels?)/gi)].slice(0,12).map(m=>plain.slice(Math.max(0,m.index!-90),m.index!+180));
 const guarantees=keywords[domain].filter(g=>plain.toLowerCase().includes(g));
 return {...s,date:new Date().toISOString(),price:null,priceStatus:"Devis nécessaire",examples:snippets,mentioned:guarantees};
 }catch{return null}
